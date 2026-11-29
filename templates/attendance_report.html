@@ -1,0 +1,103 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<style>
+    h2 {
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background-color: white;
+    }
+
+    th {
+        background-color: #212529;
+        color: white;
+        padding: 12px;
+        text-align: left;
+    }
+
+    td {
+        padding: 10px;
+        border: 1px solid #ddd;
+    }
+
+    tr:nth-child(even) {
+        background-color: #f2f2f2;
+    }
+
+    tr:hover {
+        background-color: #e8f5e9;
+    }
+
+    .present {
+        color: green;
+        font-weight: bold;
+    }
+
+    .absent {
+        color: red;
+        font-weight: bold;
+    }
+
+    .table-container {
+        overflow-x: auto;
+    }
+</style>
+
+<h2>Attendance Report</h2>
+
+<div class="table-container">
+
+<table>
+
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Student Name</th>
+            <th>Course</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Remarks</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for attendance in attendances %}
+
+        <tr>
+            <td>{{ attendance.attendance_id }}</td>
+
+            <td>
+                {{ attendance.first_name }} {{ attendance.last_name }}
+            </td>
+
+            <td>{{ attendance.course_name }}</td>
+
+            <td>{{ attendance.attendance_date }}</td>
+
+            <td>
+                {% if attendance.attendance_status == 'Present' %}
+                    <span class="present">Present</span>
+                {% else %}
+                    <span class="absent">Absent</span>
+                {% endif %}
+            </td>
+
+            <td>{{ attendance.remarks }}</td>
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+</div>
+
+{% endblock %}

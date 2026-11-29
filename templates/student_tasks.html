@@ -1,0 +1,53 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h2 class="mb-3">Student Task Records</h2>
+
+    <div class="card shadow">
+        <div class="card-body">
+
+            <table class="table table-bordered table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Student Name</th>
+                        <th>Course</th>
+                        <th>Task Name</th>
+                        <th>Max Marks</th>
+                        <th>Marks</th>
+                        <th>Status</th>
+                        <th>Submission Date</th>
+                        <th>Due Date</th>
+                        <th>Remarks</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for task in task_records %}
+                    <tr>
+                        <td>{{ task.student_task_id }}</td>
+                        <td>{{ task.first_name }} {{ task.last_name }}</td>
+                        <td>{{ task.course_name }}</td>
+                        <td>{{ task.task_name }}</td>
+                        <td>{{ task.maximum_marks }}</td>
+                        <td>{{ task.marks_obtained }}</td>
+                        <td>{{ task.submission_status }}</td>
+                        <td>{{ task.submission_date }}</td>
+                        <td>{{ task.due_date }}</td>
+                        <td>{{ task.remarks }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <a href="{{ url_for('home') }}" class="btn btn-secondary">
+                Back to Dashboard
+            </a>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

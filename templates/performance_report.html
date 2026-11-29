@@ -1,0 +1,67 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h2>Student Performance Report</h2>
+
+
+<table border="1" width="100%">
+
+    <tr>
+        <th>Student ID</th>
+        <th>Student Name</th>
+        <th>Course</th>
+        <th>Total Tasks</th>
+        <th>Total Marks</th>
+        <th>Average Marks</th>
+        <th>Submitted Tasks</th>
+    </tr>
+
+    {% for student in report %}
+
+    <tr>
+        <td>{{ student.student_id }}</td>
+
+        <td>
+            {{ student.first_name }}
+            {{ student.last_name }}
+        </td>
+
+        <td>{{ student.course_name }}</td>
+
+        <td>{{ student.total_tasks }}</td>
+
+        <td>{{ student.total_marks }}</td>
+
+        <td>{{ student.average_marks }}</td>
+
+        <td>{{ student.submitted_tasks }}</td>
+    </tr>
+
+    {% else %}
+
+    <tr>
+        <td colspan="7">No Records Found</td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script>
+
+    $(document).ready(function () {
+
+        $('#performance_table').DataTable();
+
+    });
+
+</script>
+
+{% endblock %}

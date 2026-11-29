@@ -1,0 +1,152 @@
+{% extends 'layout.html' %}
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Dashboard</h2>
+
+    <!-- Dashboard Cards -->
+    <div class="row">
+
+        <div class="col-md-3 mb-3">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <h5>Total Students</h5>
+                    <h2>{{ total_students }}</h2>
+                    <a href="{{ url_for('students') }}"
+                       class="btn btn-light btn-sm">
+                        View Students
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <h5>Total Tasks</h5>
+                    <h2>{{ total_tasks }}</h2>
+                    <a href="{{ url_for('tasks') }}"
+                       class="btn btn-light btn-sm">
+                        View Tasks
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card bg-warning text-dark">
+                <div class="card-body">
+                    <h5>Total Attendance</h5>
+                    <h2>{{ total_attendance }}</h2>
+                    <a href="{{ url_for('attendance_report') }}"
+                       class="btn btn-light btn-sm">
+                        Attendance Report
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card bg-info text-white">
+                <div class="card-body">
+                    <h5>Total Assignments</h5>
+                    <h2>{{ total_assignments }}</h2>
+                    <a href="{{ url_for('student_tasks') }}"
+                       class="btn btn-light btn-sm">
+                        View Assignments
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div class="card mt-4">
+        <div class="card-header bg-dark text-white">
+            <h4>Management Menu</h4>
+        </div>
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <div class="col-md-4 mb-3">
+                    <a href="{{ url_for('add_student') }}"
+                       class="btn btn-primary w-100">
+                        Add Student
+                    </a>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <a href="{{ url_for('students') }}"
+                       class="btn btn-primary w-100">
+                        Student List
+                    </a>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <a href="{{ url_for('attendance') }}"
+                       class="btn btn-success w-100">
+                        Mark Attendance
+                    </a>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <a href="{{ url_for('attendance_report') }}"
+                       class="btn btn-success w-100">
+                        Attendance Report
+                    </a>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <a href="{{ url_for('attendance_summary') }}"
+                       class="btn btn-success w-100">
+                        Attendance Summary
+                    </a>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <a href="{{ url_for('add_task') }}"
+                       class="btn btn-warning w-100">
+                        Add Task
+                    </a>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <a href="{{ url_for('tasks') }}"
+                       class="btn btn-warning w-100">
+                        Task List
+                    </a>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <a href="{{ url_for('assign_task') }}"
+                       class="btn btn-warning w-100">
+                        Assign Task
+                    </a>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <a href="{{ url_for('student_tasks') }}"
+                       class="btn btn-info w-100">
+                        Student Task Report
+                    </a>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <a href="{{ url_for('student_performance_summary') }}"
+                       class="btn btn-dark w-100">
+                        Performance Report
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
